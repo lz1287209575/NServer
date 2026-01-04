@@ -85,10 +85,19 @@
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
+- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+
+### Non-Functional Requirements (Constitution-Aligned)
+
+- **FR-100**: All network protocols MUST expose programmatic test interfaces for clientless testing
+- **FR-101**: All code MUST be written in standard C (C20) with no platform-specific APIs
+- **FR-102**: Implementation MUST be compilable on Windows, Linux, macOS using GCC/Clang/MSVC
+- **FR-103**: Logging MUST implement rolling file rotation with configurable size and retention
+- **FR-104**: Script interfaces MUST be abstracted to support multiple languages (Lua, Python, JavaScript)
+- **FR-105**: Code MUST respect four-layer architecture (Standard Library → Engine → Core Business → Business)
 
 *Example of marking unclear requirements:*
 

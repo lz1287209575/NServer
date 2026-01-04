@@ -1,55 +1,77 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# GameServer Framework Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Four-Layer Architecture
+The codebase MUST be organized into four distinct layers: Standard Library Layer, Engine Layer, Core Business Layer, and Business Layer. Each layer MUST only depend on layers below it and expose clear interfaces upward. No circular dependencies allowed.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Rationale: Strict layering ensures modularity, testability, and clear separation of concerns, making the framework extensible and maintainable.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Cross-Platform Compatibility
+All code MUST be written in standard C with no platform-specific APIs. The framework MUST support Windows, Linux, and macOS. Compilation MUST be compatible with GCC, Clang, and MSVC.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+Rationale: Cross-platform support maximizes deployment flexibility and developer accessibility without platform lock-in.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Self-Developed Async Networking
+Network layer MUST be self-developed following ASIO-style asynchronous I/O patterns. Event-driven architecture with clear protocol interfaces. No third-party network libraries in core layer.
 
-### [PRINCIPLE_6_NAME]
+Rationale: Self-developed network layer ensures full control, eliminates external dependencies, and aligns with ASIO's proven async patterns while maintaining framework ownership.
 
+### IV. Protocol Testability
+All network protocols MUST expose programmatic test interfaces. Protocol testing MUST be possible without a running client. Test tools and utilities MUST be provided for manual/automated protocol validation.
 
-[PRINCIPLE__DESCRIPTION]
+Rationale: Testable protocols enable parallel development of server and client tools, accelerate debugging, and ensure contract correctness before client integration.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### V. Generic Script Language Support
+Script layer MUST provide abstraction to support multiple script languages (Lua, Python, JavaScript, etc.). Business logic SHOULD prioritize script implementation over C code where performance allows.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Rationale: Generic script abstraction enables business layer flexibility, reduces compilation cycles, and allows developers to choose preferred scripting languages.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### VI. Rolling Log Persistence
+Logging system MUST implement rolling file rotation with configurable size and retention limits. Critical operations MUST be logged with appropriate levels. Logs MUST support both file output and optional console output.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: Rolling logs prevent disk exhaustion while preserving historical data for debugging and auditing.
+
+## Development Standards
+
+### Code Style
+- Pure C language (C20 standard)
+- Consistent naming conventions across layers
+- Clear function and module documentation
+- Memory-safe practices (avoid leaks, validate pointers)
+
+### Build System
+- Cross-platform build configuration (CMake or similar)
+- Separate build targets for each layer
+- Client example as separate build target
+- Script bindings as optional components
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Process
+- Constitution changes require documented rationale and approval
+- Major principle changes require migration plan for existing code
+- Version MUST follow semantic versioning (MAJOR.MINOR.PATCH)
+- All pull requests must verify compliance with current constitution
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Compliance Review
+- Code reviews must validate layer separation
+- Protocol changes must update test interfaces
+- Cross-platform compatibility must be verified on supported platforms
+- Script language additions must not break existing bindings
+
+**Version**: 1.1.0 | **Ratified**: 2026-01-02 | **Last Amended**: 2026-01-02
+
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.1.0 (MINOR: updated language standard from C99 to C20)
+- Modified principles: N/A (principles unchanged)
+- Modified sections: Development Standards (Code Style: C99 → C20)
+- Added sections: N/A
+- Removed sections: N/A
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md (updated with C20)
+  - ✅ .specify/templates/spec-template.md (updated with C20)
+  - ✅ .specify/templates/tasks-template.md (updated with C20)
+- Follow-up TODOs: None
+-->

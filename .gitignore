@@ -1,0 +1,91 @@
+# Build outputs
+build/
+bin/
+lib/
+obj/
+out/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# Log files
+logs/
+*.log
+*.log.*
+
+# Environment and secrets
+.env
+.env.*
+*.env
+secrets/
+credentials/
+*.key
+*.crt
+*.pem
+*.p12
+
+# Test coverage
+coverage/
+*.gcda
+*.gcno
+*.gcov
+lcov.info
+*.info
+
+# Package managers
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+node_modules/
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+*.old
+
+# Profiling
+*.prof
+*.profraw
+*.profdata
+
+# Debug files
+*.core
+core
+core.*
+
+# Configuration overrides (keep template)
+config.local.h

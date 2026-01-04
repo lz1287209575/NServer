@@ -11,27 +11,27 @@
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: C20 (ISO/IEC 9899:2024, Standard C only, no platform-specific APIs)  
+**Primary Dependencies**: Self-developed async network layer (ASIO-style), no third-party network libs  
+**Storage**: [if applicable, e.g., files, custom data structures or N/A]  
+**Testing**: Protocol test interfaces exposed for all network communications; unit/integration tests as specified  
+**Target Platform**: Windows, Linux, macOS (cross-platform)  
+**Compilers**: GCC, Clang, MSVC compatible  
+**Project Type**: C game server framework with client example  
+**Performance Goals**: [domain-specific, e.g., concurrent connections, latency requirements or NEEDS CLARIFICATION]  
+**Constraints**: Four-layer architecture (Standard Library → Engine → Core Business → Business); Rolling log persistence; Generic script language support  
+**Scale/Scope**: [domain-specific, e.g., 10k concurrent connections, 100+ protocol types or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **I. Four-Layer Architecture**: Does the design respect strict layer separation (Standard Library → Engine → Core Business → Business)? Are there any circular dependencies?
+- [ ] **II. Cross-Platform Compatibility**: Is all code standard C with no platform-specific APIs? Will it compile on Windows, Linux, macOS with GCC/Clang/MSVC?
+- [ ] **III. Self-Developed Async Networking**: Is the network layer self-developed following ASIO-style patterns? Are third-party network libraries avoided in core layer?
+- [ ] **IV. Protocol Testability**: Are all network protocols exposing programmatic test interfaces? Can protocols be tested without a running client?
+- [ ] **V. Generic Script Language Support**: Is the script layer abstracted to support multiple languages (Lua, Python, JavaScript)? Is business logic prioritized for script implementation?
+- [ ] **VI. Rolling Log Persistence**: Is logging configured with file rotation and retention limits? Are critical operations logged appropriately?
 
 ## Project Structure
 
@@ -56,43 +56,42 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── stdlib/              # Standard Library Layer (Platform abstractions, utilities)
+│   ├── include/
+│   └── src/
+├── engine/              # Engine Layer (Core framework, async networking)
+│   ├── include/
+│   ├── src/
+│   └── protocols/       # Protocol definitions + test interfaces
+├── core/                # Core Business Layer (Game server core logic)
+│   ├── include/
+│   └── src/
+└── business/            # Business Layer (Script integration, game logic)
+    ├── include/
+    └── src/
+        └── scripts/     # Script language bindings (lua/, python/, js/)
+
+client_example/          # Client example demonstrating protocol usage
+├── src/
+└── protocols/
 
 tests/
-├── contract/
-├── integration/
-└── unit/
+├── unit/                # Unit tests
+├── integration/         # Integration tests
+└── protocol/            # Protocol test tools (clientless)
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+scripts/                 # Script language support
+├── lua/
+├── python/
+└── js/
 
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+build/                   # Build output
+docs/                    # Documentation
+logs/                    # Rolling log files
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: Four-layer architecture with strict separation. Protocol interfaces exposed in src/engine/protocols/ with dedicated test tools in tests/protocol/ for clientless testing. Script bindings organized by language in scripts/ directory.
 
 ## Complexity Tracking
 
